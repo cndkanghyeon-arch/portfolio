@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>김강현 | 회원과 인증, 결제 정책 기획 포트폴리오</title>
+<meta name="description" content="가입과 결제 정책을 한 벌로 묶고, 중복 결제를 재현해 멱등키로 막고, 예외와 되돌리는 방법까지 정책 문서로 고정해 온 기록입니다. 카카오엔터테인먼트 회원/인증 플랫폼 기획 지원용으로 정리했습니다." />
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#DB473D" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2315171B'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='700' fill='%23DB473D' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top">김강현 <small class="en">Member, Auth &amp; Payment Policy Planning</small></a>
+    <nav class="menu">
+      <a href="#read">공고를 보는 관점</a>
+      <a href="#how">일하는 순서</a>
+      <a href="#projects">프로젝트</a>
+      <a href="#fit">요건 대응</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div id="top" class="hero">
+  <div class="wrap">
+    <span class="kicker">카카오엔터테인먼트 회원/인증 플랫폼 기획 지원</span>
+    <h1>정책은 잘 되는 경우가 아니라<br /><em>빠진 경우에서 갈립니다</em></h1>
+    <p class="lead">회원과 인증, 결제 정책을 여러 조직 사이에서 한 벌로 묶어 온 일을 정리했습니다. BMW 애프터세일즈에서 채널마다 흩어져 있던 가입 조건과 결제 수단, 환불 기준을 하나의 정책으로 모으고, 외부 인증 플랫폼과 토큰 규격을 협의해 앱 안에서 가입부터 결제까지 끊기지 않는 흐름을 만들었습니다. 결제완료 로딩 중 중복 클릭으로 생기던 PG 콜백 중복은 재현 조건을 먼저 만들어 원인을 특정하고, 멱등키를 저장해 같은 요청이 한 번만 처리되게 막았습니다. 약 3천 건이던 중복결제가 0건이 됐고 두 달 치 30만 건을 전후 비교해 숫자가 실제로 움직였는지 확인했습니다. 빠진 경우를 끝까지 따져 정책 문장으로 남기는 일이 제가 해 온 일입니다.</p>
+    <div class="who"><span>김강현</span><span>총 경력 7년 6개월</span><span>서비스 기획과 운영, PM, AX</span><span>씨앤디팩토리 서비스기획운영팀 대리</span></div>
+    <div class="stats">
+      <div class="stat"><b>0건</b><span>중복결제<br />약 3천 건에서 0건 귀결</span></div>
+      <div class="stat"><b>30%</b><span>가입 증가<br />MyBMW 앱 내 채널 신설</span></div>
+      <div class="stat"><b>50%</b><span>정산 오류 감소<br />상위 3개 유형 특정 후</span></div>
+      <div class="stat"><b>3건</b><span>ISMS-P 통과<br />보안 조치와 증적 관리</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="read">
+  <div class="wrap">
+    <p class="eyebrow">지원 전에 확인한 것</p>
+    <h2>정책 하나가 여러 서비스에 동시에 걸리는 자리입니다</h2>
+    <p class="sub">맡기려는 일과 제가 해 온 일이 겹치는 지점을 나눠 봤습니다.</p>
+    <div class="read">
+      <h3>여러 조직의 요구를 하나의 정책으로 닫는 일입니다</h3>
+      <div class="grid">
+        <div class="col">
+          <h4>공고에서 맡기려는 일</h4>
+          <ul>
+            <li>서비스의 요구를 모아 <b>회원과 인증 플랫폼 기능과 정책으로 설계</b>합니다</li>
+            <li>가입, 로그인, 본인확인, 정보 변경, 휴면, <b>탈퇴 정책을 기획</b>합니다</li>
+            <li>정책별 <b>예외와 기존 회원 적용 방식, 되돌리는 방법</b>까지 문서로 씁니다</li>
+            <li>계정 탈취와 다중 계정 <b>어뷰징 대응 규칙을 설계</b>합니다</li>
+            <li>개발자와 <b>인증 시퀀스와 API 응답 기준을 협의</b>합니다</li>
+            <li>법무와 보안 담당과 <b>법 요건을 정책 문장으로 정리</b>합니다</li>
+            <li>서비스 기획자와 고객센터에 정책을 공유하고 <b>같은 뜻으로 읽히는지 확인</b>합니다</li>
+            <li>자격요건이 <b>서비스나 플랫폼 기획 경력 7년 이상</b>입니다</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>제가 해 온 일</h4>
+          <ul>
+            <li>채널마다 흩어져 있던 가입 조건과 결제 수단, 환불 기준을 <b>한 벌의 정책으로 정리</b>했습니다</li>
+            <li>외부 인증 플랫폼과 <b>토큰 규격을 협의</b>해 가입부터 결제까지 단일 흐름으로 설계했습니다</li>
+            <li>구독 시작일과 할인율 적용 기준을 <b>정산 정책으로 재정의</b>했습니다</li>
+            <li>정책이 글로 정해지지 않은 업무는 <b>자동화 대상에서 제외하고 정책 정비를 먼저 요청</b>했습니다</li>
+            <li>개발자에게 데이터 출처와 계산식을 공개하고 <b>지표를 함께 수정해 합의</b>했습니다</li>
+            <li>정책정의서와 운영 기준서를 함께 만들어 <b>담당자가 바뀌어도 기준이 유지</b>되게 했습니다</li>
+            <li>BMW IT팀과 정보보안팀과 함께 <b>ISMS 심사와 모의해킹, VM0 Pentest에 대응</b>했습니다</li>
+            <li>총 경력은 <b>7년 6개월</b>입니다</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="note">회원과 인증 정책을 전담한 경험은 없습니다. 제가 한 일은 가입과 결제, 정산 정책을 여러 조직 사이에서 하나로 묶고 예외를 문서로 고정한 쪽입니다. OAuth와 OIDC, 패스키는 우대사항에 적힌 내용이라 지금은 공개 자료로 공부하는 수준입니다. 아는 척하지 않고 그대로 적었습니다.</p>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <p class="eyebrow">일하는 순서</p>
+    <h2>빠진 경우를 먼저 찾고, 그 다음에 정책을 씁니다</h2>
+    <p class="sub">세 단계가 매번 같습니다. 순서를 바꾸면 운영에서 터집니다.</p>
+    <div class="steps3">
+      <div class="s3">
+        <p class="n en">01</p>
+        <h3>재현부터 합니다</h3>
+        <p>문의가 반복되면 안내를 고치지 않고 로그를 봅니다. 결제와 정산 에러 로그 6개월 치를 전수 분석해 빈도와 영향도로 상위 유형을 특정했고, 재현되는 건과 아닌 건을 나눠 재현되는 건만 처리 구조를 고쳤습니다.</p>
+      </div>
+      <div class="s3">
+        <p class="n en">02</p>
+        <h3>예외를 문서에 적습니다</h3>
+        <p>정책은 잘 되는 경우가 아니라 빠진 경우에서 갈립니다. 구독 시작일과 할인율 기준을 다시 정의할 때 적용 범위와 예외, 기존 건 처리 방식을 같이 적었습니다. 정책이 글로 없는 업무는 자동화하지 않고 정비를 먼저 요청했습니다.</p>
+      </div>
+      <div class="s3">
+        <p class="n en">03</p>
+        <h3>숫자로 닫습니다</h3>
+        <p>바꾼 뒤에 숫자가 실제로 움직였는지 같은 기간, 같은 분모로 비교합니다. 중복 결제 차단은 두 달 치 약 30만 건을 전후 비교해 검증했고, 자동 판정은 1년간 관련 문의를 추적해 효과가 지속되는지 봤습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <p class="eyebrow">프로젝트</p>
+    <h2>공고의 담당업무 순서로 정리했습니다</h2>
+    <p class="sub">모든 수치는 실제 운영 결과입니다. 각 건 끝에 카카오엔터테인먼트에서라면 어디부터 보겠는지 적었습니다.</p>
+    <div class="cards">
+
+    <article class="card">
+      <span class="tag">가입과 인증 흐름</span>
+      <h3>앱을 빠져나가지 않고 가입과 결제가 끝나게 만들었습니다</h3>
+      <p class="meta">BMW 애프터세일즈 MyBMW, Vantage 앱 내 가입, 결제 채널 신설 / ㈜씨앤디팩토리 / 서비스 기획</p>
+      <div class="flow">
+        <div class="step"><span class="lb">문제</span><div><ul>
+            <li>가입을 하려면 앱을 빠져나가 외부 웹으로 넘어가야 하던 흐름</li>
+            <li>채널마다 가입 조건과 결제 수단, 환불 기준이 달라 같은 서비스인데 경험이 갈리던 상태</li>
+            <li>부서와 계열사가 각자 포인트를 쥐고 있어 서로 쓰지 못하던 구조</li>
+        </ul></div></div>
+        <div class="step"><span class="lb">접근</span><div><ul>
+            <li>MyBMW 앱 iframe 연동으로 모바일 가입과 결제 채널을 신규 정의</li>
+            <li>외부 인증 플랫폼과 토큰 규격을 협의해 가입부터 결제까지 단일 흐름으로 설계</li>
+            <li>흩어진 가입 조건과 결제 수단, 환불 기준을 한 벌의 정책으로 정리</li>
+        </ul></div></div>
+        <div class="step r"><span class="lb">실행</span><div><ul>
+            <li>CRM팀 VTG 앱 포인트를 AfterSales팀과 BMW ISK의 워런티플러스 가입에 쓰는 제휴 성사</li>
+            <li>VTG 앱 내 직접 판매 채널 기획으로 BMW CEO 확인 완료, 2026.10.13 런칭 확정</li>
+        </ul>
+        <div class="res"><span>모바일 가입 30% 증가</span><span>매출 30% 증가</span><span>계열사 간 포인트 제휴 성사</span></div></div></div>
+      </div>
+      <div class="galhead">실제 화면</div>
+      <div class="gal one">
+        <figure><img src="../assets/images/bmw/scp.png" alt="BMW 서비스케어플러스 가입 화면" loading="lazy" /><figcaption>앱 안에서 가입과 결제가 끝나도록 바꾼 채널</figcaption></figure>
+      </div>
+      <p class="apply"><b>카카오엔터테인먼트에서라면</b> 서비스마다 가입과 로그인 조건이 어디서 갈리는지부터 모으겠습니다. 조건이 갈리는 지점이 정책을 한 벌로 묶을 자리입니다.</p>
+    </article>
+
+    <article class="card">
+      <span class="tag">어뷰징과 예외 처리</span>
+      <h3>중복 결제를 재현해 원인을 특정하고 멱등키로 막았습니다</h3>
+      <p class="meta">BMW 서비스케어플러스(SCP) 정산 무결성 확보 / ㈜씨앤디팩토리 / 서비스 기획</p>
+      <div class="flow">
+        <div class="step"><span class="lb">문제</span><div><ul>
+            <li>같은 유형의 문의가 반복되는데 원인을 모른 채 안내만 고치던 상태</li>
+            <li>결제완료 로딩 중 중복 클릭으로 PG 콜백이 두 번 들어오던 경로</li>
+            <li>중복결제 환불과 인보이스 재발급을 사람이 손으로 처리하던 구조</li>
+        </ul></div></div>
+        <div class="step"><span class="lb">접근</span><div><ul>
+            <li>6개월 치 결제와 정산 에러 로그를 전수 분석해 CS 발생 원인을 SCP 정비 정산 에러로 특정</li>
+            <li>빈도와 영향도 기준 상위 3개 유형 확정(구독 시작일 규정, 할인율 불일치, 중복 결제)</li>
+            <li>재현되는 건과 아닌 건을 나누고 재현되지 않는 유형은 모니터링 대상으로 남겨 추이 추적</li>
+        </ul></div></div>
+        <div class="step r"><span class="lb">실행</span><div><ul>
+            <li>멱등키(UUID)를 Redis에 저장해 같은 요청을 한 번만 처리하는 차단 로직 구현</li>
+            <li>2달 치 약 30만 건 결제 트랜잭션을 Before와 After로 비교 검증</li>
+            <li>이벤트 로그 테이블 분리와 유저 단위 집계 테이블 신설로 데이터 구조 재설계</li>
+        </ul>
+        <div class="res"><span>중복결제 약 3천 건에서 0건</span><span>정산 오류 50% 감소</span><span>결제 정산 관련 CS 50% 감소</span></div></div></div>
+      </div>
+      <div class="galhead">실제 화면</div>
+      <div class="gal one">
+        <figure><img src="../assets/images/bmw/wpp.png" alt="BMW 워런티플러스 정산 기준 관리 화면" loading="lazy" /><figcaption>계산 기준과 예외를 분리해 자동 점검을 붙인 운영 화면</figcaption></figure>
+      </div>
+      <p class="apply"><b>카카오엔터테인먼트에서라면</b> 혜택을 반복해 받는 경로를 먼저 재현해 보겠습니다. 재현되지 않는 건을 규칙으로 막으면 정상 사용자가 걸립니다.</p>
+    </article>
+
+    <article class="card">
+      <span class="tag">법 요건과 보안 협업</span>
+      <h3>보안 요건을 설계 단계에 넣어 심사를 취약점 0건으로 닫았습니다</h3>
+      <p class="meta">ISMS 심사, 모의해킹, VM0 Pentest 대응 / ㈜씨앤디팩토리 / 서비스 기획</p>
+      <div class="flow">
+        <div class="step"><span class="lb">문제</span><div><ul>
+            <li>보안 요건을 오픈 직전에 확인해 설계를 되돌려야 하던 순서</li>
+            <li>고객사 IT팀과 정보보안팀의 요구가 기획서에 반영되지 않던 상태</li>
+        </ul></div></div>
+        <div class="step"><span class="lb">접근</span><div><ul>
+            <li>BMW IT팀과 정보보안팀과 함께 ISMS 심사, 모의해킹, VM0 Pentest 대응</li>
+            <li>ISMS 심사와 VM0 Pentest 과정의 보안 코드 리뷰 직접 수행</li>
+            <li>다우데이타 셀러포탈에서는 IT팀과 정보보안팀과 협업해 ISMS 인증 요건 보안 취약점을 사전 반영</li>
+        </ul></div></div>
+        <div class="step r"><span class="lb">실행</span><div><ul>
+            <li>에러 처리 로직 개선으로 중복결제 환불과 인보이스 재발급 등 수기 처리 최소화</li>
+            <li>담당 서비스 유지보수와 고도화 계약 전체 연장</li>
+        </ul>
+        <div class="res"><span>보안 취약점 0건 종결</span><span>ISMS-P 심사 3건 통과</span><span>계약 전체 연장</span></div></div></div>
+      </div>
+      <p class="apply"><b>카카오엔터테인먼트에서라면</b> 법무와 보안 담당이 쓰는 표현을 그대로 정책 문장에 옮기겠습니다. 번역하면 해석이 갈리고, 갈린 해석은 고객센터에서 드러납니다.</p>
+    </article>
+
+    <article class="card">
+      <span class="tag">정책 문서와 전파</span>
+      <h3>정책을 설정값으로 빼내 담당자가 바뀌어도 기준이 남게 했습니다</h3>
+      <p class="meta">광동상회/SPC GFS/제주삼다수 식품 커머스 3개사 동시 PM / ㈜씨앤디팩토리 / PM</p>
+      <div class="flow">
+        <div class="step"><span class="lb">문제</span><div><ul>
+            <li>운영 요청이 개별 건으로 들어와 매번 개발 일정을 잡아야 하던 상태</li>
+            <li>정책이 코드에 박혀 있어 작은 값 하나 바꾸는 데도 배포가 필요하던 점</li>
+            <li>담당자가 바뀌면 기준을 다시 물어야 하던 구조</li>
+        </ul></div></div>
+        <div class="step"><span class="lb">접근</span><div><ul>
+            <li>고객사 3개사 반복 요청을 유형화해 운영 어드민 기능으로 재정의, 화면과 권한 동시 설계</li>
+            <li>변동 값을 설정으로 분리해 개발 없는 운영 조정 지원</li>
+            <li>지표별 정의와 분모 명시로 해석 차이 제거</li>
+        </ul></div></div>
+        <div class="step r"><span class="lb">실행</span><div><ul>
+            <li>정책정의서와 운영 기준서 작성으로 담당자 교체 시 기준 유지</li>
+            <li>GA/Matomo/Admin/앱스토어 분산 지표 집계 기준 통일 및 자동 수집 통합</li>
+        </ul>
+        <div class="res"><span>고객사 개발 요청 약 80% 감소</span><span>이벤트 성과 30% 이상 향상</span><span>해석 차이 제거</span></div></div></div>
+      </div>
+      <p class="apply"><b>카카오엔터테인먼트에서라면</b> 정책 문서에 적용 범위와 예외, 되돌리는 방법을 같은 자리에 쓰겠습니다. 되돌리는 방법이 빠진 정책은 한 번 나가면 고치기 어렵습니다.</p>
+    </article>
+
+    <article class="card">
+      <span class="tag">여러 조직 조율</span>
+      <h3>170개국의 서로 다른 규정을 설정값 체계로 묶었습니다</h3>
+      <p class="meta">2024 파리올림픽 태권도 운영 SaaS(OVR) 구축 / ㈜오앤 / 총괄 PM</p>
+      <div class="flow">
+        <div class="step"><span class="lb">문제</span><div><ul>
+            <li>나라마다 대회 운영 규정이 달라 개발로 모두 대응하면 끝이 없던 구조</li>
+            <li>해마다 규정이 바뀌어 시스템을 매번 고쳐야 하던 상태</li>
+            <li>외부 시스템 네 곳과 연동해야 하는데 공식 문서가 오래돼 값이 맞지 않던 점</li>
+        </ul></div></div>
+        <div class="step"><span class="lb">접근</span><div><ul>
+            <li>20종 이상 대회 운영 규정을 설정값 기반 확장 분류체계와 처리흐름으로 설계</li>
+            <li>규정 유형별 기본 설정 제공, 커스텀 유형은 국제 성적에 집계하지 않도록 별도 운영</li>
+            <li>4개 외부 시스템(RTDS/GMS/PSS/IVR) 연동 프로토콜 분석과 ERD, API 명세서 작성</li>
+        </ul></div></div>
+        <div class="step r"><span class="lb">실행</span><div><ul>
+            <li>세계태권도연맹, 파리올림픽 조직위, 몽골 정부 정책 조율과 요구사항 영문 반영</li>
+            <li>4개 팀 14명 직접 채용 및 총괄, 개발팀장 공백 2회 시 ERD와 API 직접 재설계</li>
+        </ul>
+        <div class="res"><span>파리올림픽 공식 채택</span><span>연 100만 명 사용자</span><span>일정 지연 0건</span></div></div></div>
+      </div>
+      <div class="galhead">실제 화면</div>
+      <div class="gal two">
+        <figure><img src="../assets/images/ovr/main.png" alt="파리올림픽 태권도 운영 SaaS 메인 화면" loading="lazy" /><figcaption>170개국 규정을 설정값으로 묶은 대회 운영 화면</figcaption></figure>
+        <figure><img src="../assets/images/ovr/schedule.png" alt="대회 일정 관리 화면" loading="lazy" /><figcaption>규정 유형별 기본 설정을 적용한 일정 관리</figcaption></figure>
+      </div>
+      <p class="apply"><b>카카오엔터테인먼트에서라면</b> 외국인 회원 본인확인과 미성년자 보호자 동의처럼 나라와 조건마다 갈리는 요건을 설정값으로 뺄 수 있는지 먼저 보겠습니다.</p>
+    </article>
+
+    <article class="card">
+      <span class="tag">인증 시퀀스와 연동 검증</span>
+      <h3>명세로 확인되지 않는 값은 직접 호출해 확인했습니다</h3>
+      <p class="meta">다우데이타 셀러포탈 신규 구축 PM / ㈜씨앤디팩토리 / PM</p>
+      <div class="flow">
+        <div class="step"><span class="lb">문제</span><div><ul>
+            <li>외부 솔루션 명세에 적힌 값과 실제 응답이 달라 오픈 직전에 터지던 구조</li>
+            <li>연동 범위가 계약 뒤에 바뀌어 일정이 밀리던 상태</li>
+        </ul></div></div>
+        <div class="step"><span class="lb">접근</span><div><ul>
+            <li>배송추적/PG/알림톡/전자계약 영역별 후보 솔루션을 기능, 연동 방식, 비용 기준으로 비교 검토</li>
+            <li>스윗트래커, 키움페이, 슈어엠, 싸인오케이, SendGrid로 확정</li>
+            <li>명세로 확인되지 않는 파라미터는 Postman으로 직접 호출해 검증한 뒤 규격에 반영</li>
+        </ul></div></div>
+        <div class="step r"><span class="lb">실행</span><div><ul>
+            <li>각 솔루션 API 명세서, 개발 가이드에 따른 DEV/STG/PROD 환경 연동 총괄</li>
+            <li>요구사항별 Flow 로그 취합과 실시간 진척 대시보드 개발로 지연 Task 추적</li>
+        </ul>
+        <div class="res"><span>연동 에러 0건</span><span>3개월 내 런칭</span><span>지연과 누락 80% 감소</span></div></div></div>
+      </div>
+      <div class="galhead">실제 화면</div>
+      <div class="gal one">
+        <figure><img src="../assets/images/dashboard/jira.png" alt="진척 관리 대시보드" loading="lazy" /><figcaption>Flow 로그를 상태 변경 이력 기준으로 집계한 진척 화면</figcaption></figure>
+      </div>
+      <p class="apply"><b>카카오엔터테인먼트에서라면</b> 인증 시퀀스를 문서로만 합의하지 않고 응답 기준을 직접 호출해 확인한 뒤 정책에 적겠습니다.</p>
+    </article>
+
+    <article class="card">
+      <span class="tag">반복 문의를 구조로</span>
+      <h3>손으로 대조하던 심사를 자동 판정으로 바꿨습니다</h3>
+      <p class="meta">BMW 애프터세일즈 AX 과제 발굴과 PoC 확산 / ㈜씨앤디팩토리 / 서비스 기획</p>
+      <div class="flow">
+        <div class="step"><span class="lb">문제</span><div><ul>
+            <li>매일 가입 신청 200건을 본사 차량 데이터와 손으로 대조하던 업무</li>
+            <li>판단 기준이 사람마다 달라 같은 건이 다르게 처리되던 상태</li>
+        </ul></div></div>
+        <div class="step"><span class="lb">접근</span><div><ul>
+            <li>현업 담당자 옆에서 업무별 소요 시간 실측(가입 심사 일 2시간, 정비 증적 대응 주 4시간)</li>
+            <li>반복성과 정책 명확성, 효과 크기, 지속 사용성 네 가지로 과제 선별</li>
+            <li>Python과 Selenium 기반 승인, 반려 자동 판단 PoC로 일 2시간 제거 여부 검증</li>
+        </ul></div></div>
+        <div class="step r"><span class="lb">실행</span><div><ul>
+            <li>자동화 판단 기준과 예외 처리 규칙을 현업과 합의 후 로직 반영</li>
+            <li>운영 전 한 달간 실제 업무와 병행해 돌리며 현업 피드백으로 세 번 수정</li>
+        </ul>
+        <div class="res"><span>가입 심사 관련 CS 1년간 0건</span><span>사람 개입률 약 0.25%</span><span>반복 업무 연 3,000시간 제거</span></div></div></div>
+      </div>
+      <p class="apply"><b>카카오엔터테인먼트에서라면</b> 고객센터에 같은 문의가 반복되는 항목을 먼저 세겠습니다. 반복되는 문의는 안내 문구 문제가 아니라 정책이 갈려 있다는 신호입니다.</p>
+    </article>
+    </div>
+  </div>
+</section>
+
+<section id="fit">
+  <div class="wrap">
+    <p class="eyebrow">요건 대응</p>
+    <h2>공고에 적힌 항목마다 실제로 해 온 일을 붙였습니다</h2>
+    <p class="sub"></p>
+    <table class="fit">
+      <tr><th>서비스나 플랫폼 기획 경력 7년 이상</th><td>총 경력 7년 6개월입니다. 씨앤디팩토리 서비스기획운영팀 대리, 오앤 전략기획팀 과장, 와이엔케이 대표(창업)로 모두 기획과 PM 계열입니다.</td></tr>
+      <tr><th>회원과 인증 플랫폼 기능과 정책 설계</th><td>채널마다 흩어져 있던 가입 조건과 결제 수단, 환불 기준을 한 벌의 정책으로 정리했습니다. 외부 인증 플랫폼과 토큰 규격을 협의해 가입부터 결제까지 단일 흐름으로 설계했습니다.</td></tr>
+      <tr><th>정책별 예외와 되돌리는 방법을 포함한 문서 작성</th><td>구독 시작일과 할인율 적용 기준을 정산 정책으로 재정의할 때 적용 범위와 예외를 함께 적었습니다. 정책정의서와 운영 기준서를 만들어 담당자가 바뀌어도 기준이 유지되게 했습니다.</td></tr>
+      <tr><th>어뷰징 대응 규칙 설계</th><td>결제완료 로딩 중 중복 클릭으로 생기는 PG 콜백 중복을 재현해 원인을 특정하고, 멱등키(UUID)를 Redis에 저장해 같은 요청을 한 번만 처리하도록 막았습니다. 약 3천 건이던 중복결제가 0건이 됐습니다.</td></tr>
+      <tr><th>개발자와 인증 시퀀스, API 응답 기준 협의</th><td>명세로 확인되지 않는 파라미터는 Postman으로 직접 호출해 검증한 뒤 규격에 반영했습니다. 외부 솔루션 5종을 DEV, STG, PROD 세 환경에서 각각 검증해 연동 에러 0건으로 런칭했습니다.</td></tr>
+      <tr><th>법무와 보안 담당과 법 요건 정리</th><td>BMW IT팀과 정보보안팀과 함께 ISMS 심사, 모의해킹, VM0 Pentest에 대응해 보안 취약점 0건으로 종결했습니다. ISMS-P 심사는 누적 3건 통과했습니다.</td></tr>
+      <tr><th>여러 조직의 이해관계를 정책으로 정리해 끝까지 실행한 경험</th><td>170개국의 서로 다른 대회 운영 규정 20종 이상을 설정값 기반 분류체계로 묶고, 세계태권도연맹과 파리올림픽 조직위, 몽골 정부 요구사항을 조율해 공식 채택까지 끌고 갔습니다.</td></tr>
+      <tr><th>빠진 경우를 끝까지 따져 보는 꼼꼼함</th><td>결제와 정산 에러 로그 6개월 치를 전수 분석해 상위 3개 유형을 특정했고, 재현되는 건과 아닌 건을 나눠 재현되지 않는 유형은 모니터링 대상으로 남겼습니다.</td></tr>
+      <tr><th>AI 도구로 속도를 높이되 결과를 직접 확인하는 습관 (우대)</th><td>Python과 Selenium, Claude API로 자동화 도구 14종을 직접 만들어 운영에 올렸습니다. 운영 전 한 달간 실제 업무와 병행해 돌리며 현업 피드백으로 세 번 고쳤고, 사람 개입률 약 0.25%를 유지합니다.</td></tr>
+      <tr><th>개인정보 요건을 서비스 정책에 반영 (우대)</th><td>고객사 IT팀과 정보보안팀과 ISMS 인증 요건을 설계 단계에 반영했습니다. 다우데이타 셀러포탈에서는 보안 취약점을 오픈 전에 사전 반영했습니다.</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <strong>김강현</strong>
+    <a href="mailto:saian64@naver.com">saian64@naver.com</a>
+    <a href="tel:01099548720">010-9954-8720</a>
+    <a href="../">전체 포트폴리오</a>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>개인이 만든 페이지입니다. 회사 자료가 아니며 지원 목적으로만 공개합니다.</span>
+    <a href="../">전체 포트폴리오</a>
+  </div>
+</footer>
+
+<dialog id="lb" aria-label="이미지 크게 보기">
+  <div class="lb-bar">
+    <span id="lb-cap"></span>
+    <span class="lb-btns">
+      <button type="button" id="lb-out" aria-label="축소">&minus;</button>
+      <button type="button" id="lb-pct" aria-label="화면에 맞추기">100%</button>
+      <button type="button" id="lb-in" aria-label="확대">+</button>
+      <button type="button" id="lb-close" class="on" aria-label="닫기">닫기</button>
+    </span>
+  </div>
+  <div class="lb-body" id="lb-body"><img id="lb-img" alt="" /></div>
+</dialog>
+<script>
+(function () {
+  var dlg = document.getElementById('lb');
+  if (!dlg || !dlg.showModal) return;
+  var img = document.getElementById('lb-img');
+  var cap = document.getElementById('lb-cap');
+  var body = document.getElementById('lb-body');
+  var pct = document.getElementById('lb-pct');
+  var scale = 1, fit = 1;
+
+  function apply() {
+    img.style.width = Math.round(img.naturalWidth * scale) + 'px';
+    pct.textContent = Math.round(scale * 100) + '%';
+    img.style.cursor = scale > fit ? 'zoom-out' : 'zoom-in';
+  }
+  function fitScale() {
+    var w = body.clientWidth - 24, h = body.clientHeight - 24;
+    if (!img.naturalWidth || !img.naturalHeight) return 1;
+    return Math.min(w / img.naturalWidth, h / img.naturalHeight, 1);
+  }
+  function reset() {
+    fit = fitScale();
+    scale = fit;
+    apply();
+    body.scrollTop = 0;
+    body.scrollLeft = 0;
+  }
+  function zoom(f) {
+    var sx = (body.scrollLeft + body.clientWidth / 2) / (img.naturalWidth * scale);
+    var sy = (body.scrollTop + body.clientHeight / 2) / (img.naturalHeight * scale);
+    scale = Math.min(Math.max(scale * f, 0.1), 5);
+    apply();
+    body.scrollLeft = sx * img.naturalWidth * scale - body.clientWidth / 2;
+    body.scrollTop = sy * img.naturalHeight * scale - body.clientHeight / 2;
+  }
+
+  document.querySelectorAll('.gal figure').forEach(function (fig) {
+    var t = fig.querySelector('img');
+    var c = fig.querySelector('figcaption');
+    t.tabIndex = 0;
+    function open() {
+      cap.textContent = c ? c.textContent : t.alt;
+      img.alt = t.alt;
+      img.style.width = 'auto';
+      img.src = t.currentSrc || t.src;
+      dlg.showModal();
+      if (img.complete) reset();
+      else img.onload = reset;
+    }
+    t.addEventListener('click', open);
+    t.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+    });
+  });
+
+  document.getElementById('lb-in').addEventListener('click', function () { zoom(1.25); });
+  document.getElementById('lb-out').addEventListener('click', function () { zoom(0.8); });
+  pct.addEventListener('click', reset);
+  document.getElementById('lb-close').addEventListener('click', function () { dlg.close(); });
+  img.addEventListener('click', function () {
+    if (scale > fit + 0.001) reset();
+    else { scale = 1; apply(); }
+  });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  window.addEventListener('resize', function () { if (dlg.open) reset(); });
+})();
+</script>
+</body>
+</html>
