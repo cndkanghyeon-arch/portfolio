@@ -137,7 +137,7 @@
       </div>
       <div class="galhead">실제 화면</div>
       <div class="gal one">
-        <figure><img src="../assets/images/bmw/scp.png" alt="BMW 서비스케어플러스 운영 화면" loading="lazy" /><figcaption>정비 정산 에러를 구조로 고친 서비스 운영 화면</figcaption></figure>
+        <figure><img src="../assets/images/diagram/pg_idempotency.png" alt="PG 콜백 중복 재현과 멱등키 차단 설계도" loading="lazy" /><figcaption>중복 클릭으로 콜백이 두 번 들어오는 경로를 재현해 멱등키로 막은 구조</figcaption></figure>
       </div>
       <p class="apply"><b>헥토파이낸셜에서라면</b> 가맹점 문의를 유형별로 집계하겠습니다. 상위 항목부터 원인을 특정해 안내로 해결되는 문의와 처리 구조를 고쳐야 하는 문의로 나눕니다. 그래야 어느 쪽에 개발 공수를 쓸지 정해집니다.</p>
     </article>
@@ -165,7 +165,7 @@
       </div>
       <div class="galhead">실제 화면</div>
       <div class="gal one">
-        <figure><img src="../assets/images/bmw/wpp.png" alt="BMW 워런티플러스 정산 기준 관리 화면" loading="lazy" /><figcaption>가입과 결제 뒤 정산까지 이어지는 운영 화면</figcaption></figure>
+        <figure><img src="../assets/images/diagram/bmw_app_channel.png" alt="BMW 앱 내 가입과 결제 채널 구조도" loading="lazy" /><figcaption>MyBMW와 Vantage 앱 안에서 가입과 결제가 끝나도록 바꾼 채널 구조</figcaption></figure>
       </div>
       <p class="apply"><b>헥토파이낸셜에서라면</b> 결제 수단을 추가할 때 환불과 결제 취소 절차를 같은 건으로 묶어 정의하겠습니다. 수단만 먼저 열리고 취소 절차가 뒤따라오면 그 사이에 들어온 거래가 전부 수기 처리 대상이 됩니다.</p>
     </article>
@@ -194,7 +194,7 @@
       </div>
       <div class="galhead">실제 화면</div>
       <div class="gal one">
-        <figure><img src="../assets/images/dashboard/jira.png" alt="진척 관리 대시보드" loading="lazy" /><figcaption>Flow 로그를 상태 변경 이력 기준으로 집계한 진척 화면</figcaption></figure>
+        <figure><img src="../assets/images/diagram/vendor_integration.png" alt="외부 솔루션 5종 선정과 환경별 검증 도식" loading="lazy" /><figcaption>영역별 솔루션 선정 결과와 DEV, STG, PROD 검증 흐름</figcaption></figure>
       </div>
       <p class="apply"><b>헥토파이낸셜에서라면</b> 외부 기관 연동 규격과 검증 항목을 계약 전에 확정하고, 명세로 확인되지 않는 파라미터는 직접 호출해 값을 확인한 뒤 규격서에 반영하겠습니다.</p>
     </article>
@@ -220,6 +220,10 @@
         </ul>
         <div class="res"><span>고객사 개발 요청 약 80% 감소</span><span>신규 채널 월 매출 약 8,000만 원</span><span>인플루언서 약 120명 확보</span></div></div></div>
       </div>
+      <div class="galhead">실제 화면</div>
+      <div class="gal one">
+        <figure><img src="../assets/images/diagram/admin_featurization.png" alt="고객사 반복 요청의 어드민 기능화 도식" loading="lazy" /><figcaption>개별 요청 처리에서 설정값 기반 운영으로 바꾼 구조</figcaption></figure>
+      </div>
       <p class="apply"><b>헥토파이낸셜에서라면</b> 가맹점 요청을 유형별로 집계해 빈도가 높은 설정부터 어드민 기능으로 올리겠습니다. 요청을 건건이 개발로 처리하면 운영이 매번 배포 일정을 기다려야 합니다.</p>
     </article>
 
@@ -244,6 +248,10 @@
             <li>운영 전 한 달간 실제 업무와 병행해 돌리며 현업 피드백으로 세 번 수정</li>
         </ul>
         <div class="res"><span>월 8시간 대사 작업 제거</span><span>가입 심사 관련 CS 1년간 0건</span><span>사람 개입률 약 0.25%</span></div></div></div>
+      </div>
+      <div class="galhead">실제 화면</div>
+      <div class="gal one">
+        <figure><img src="../assets/images/bmw/scp.png" alt="BMW 서비스케어플러스 어드민 가입현황 화면" loading="lazy" /><figcaption>가입 신청을 심사하던 운영 화면</figcaption></figure>
       </div>
       <p class="apply"><b>헥토파이낸셜에서라면</b> 수기 처리하는 업무를 목록화하고, 자동화 가능성과 효과 크기를 기준으로 분석해 자동화 우선순위를 정하겠습니다.</p>
     </article>
@@ -272,7 +280,7 @@
       <div class="galhead">실제 화면</div>
       <div class="gal two">
         <figure><img src="../assets/images/ovr/main.png" alt="파리올림픽 태권도 운영 SaaS 메인 화면" loading="lazy" /><figcaption>170개국 규정을 설정값으로 묶은 대회 운영 화면</figcaption></figure>
-        <figure><img src="../assets/images/ovr/participants.png" alt="참가자 관리 화면" loading="lazy" /><figcaption>규정 유형별 기본 설정을 적용한 참가자 관리</figcaption></figure>
+        <figure><img src="../assets/images/ovr/schedule.png" alt="대회 일정 관리 화면" loading="lazy" /><figcaption>규정 유형별 기본 설정을 적용한 일정 관리</figcaption></figure>
       </div>
       <p class="apply"><b>헥토파이낸셜에서라면</b> 가맹점별로 다른 정산 조건을 설정값으로 분리할 수 있는지 검토하겠습니다. 조건이 코드에 들어가 있으면 가맹점이 늘 때마다 개발 공수가 같이 늘어납니다. 설정으로 빠지는 조건과 코드에 남아야 하는 조건을 먼저 갈라 두겠습니다.</p>
     </article>
@@ -300,7 +308,7 @@
       </div>
       <div class="galhead">실제 화면</div>
       <div class="gal one">
-        <figure><img src="../assets/images/bmw/oas.png" alt="BMW 정비 예약 운영 화면" loading="lazy" /><figcaption>예약과 접수 상태를 한 화면에서 보던 운영 현황</figcaption></figure>
+        <figure><img src="../assets/images/diagram/oas_checkin.png" alt="정비 예약 온라인 체크인 여정 도식" loading="lazy" /><figcaption>예약부터 현장 접수까지 단일 흐름으로 묶은 고객 여정</figcaption></figure>
       </div>
       <p class="apply"><b>헥토파이낸셜에서라면</b> 결제 단계 이탈 문의가 들어오면 해당 구간을 재현해 원인을 특정하겠습니다. 어느 입력 항목에서 막히는지 확인해야 화면을 고칠지 정책을 고칠지 판단할 수 있습니다.</p>
     </article>

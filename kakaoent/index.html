@@ -136,7 +136,7 @@
       </div>
       <div class="galhead">실제 화면</div>
       <div class="gal one">
-        <figure><img src="../assets/images/bmw/scp.png" alt="BMW 서비스케어플러스 가입 화면" loading="lazy" /><figcaption>앱 안에서 가입과 결제가 끝나도록 바꾼 채널</figcaption></figure>
+        <figure><img src="../assets/images/diagram/bmw_app_channel.png" alt="BMW 앱 내 가입과 결제 채널 구조도" loading="lazy" /><figcaption>MyBMW와 Vantage 앱 안에서 가입과 결제가 끝나도록 바꾼 채널 구조</figcaption></figure>
       </div>
       <p class="apply"><b>카카오엔터테인먼트에서라면</b> 서비스별 가입과 로그인 조건을 목록화해 어느 항목이 서로 다른지 대조하는 일부터 하겠습니다.</p>
     </article>
@@ -165,7 +165,7 @@
       </div>
       <div class="galhead">실제 화면</div>
       <div class="gal one">
-        <figure><img src="../assets/images/bmw/wpp.png" alt="BMW 워런티플러스 정산 기준 관리 화면" loading="lazy" /><figcaption>계산 기준과 예외를 분리해 자동 점검을 붙인 운영 화면</figcaption></figure>
+        <figure><img src="../assets/images/diagram/pg_idempotency.png" alt="PG 콜백 중복 재현과 멱등키 차단 설계도" loading="lazy" /><figcaption>중복 클릭으로 콜백이 두 번 들어오는 경로를 재현해 멱등키로 막은 구조</figcaption></figure>
       </div>
       <p class="apply"><b>카카오엔터테인먼트에서라면</b> 어뷰징 대응 규칙을 만들기 전에 혜택을 반복해 받는 경로를 재현해 원인을 특정하겠습니다. 재현으로 원인을 확인하지 않은 채 규칙부터 세우면 정상 이용자가 차단되고, 그 민원이 다시 고객센터로 들어옵니다.</p>
     </article>
@@ -213,6 +213,10 @@
             <li>GA/Matomo/Admin/앱스토어 분산 지표 집계 기준 통일 및 자동 수집 통합</li>
         </ul>
         <div class="res"><span>고객사 개발 요청 약 80% 감소</span><span>이벤트 성과 30% 이상 향상</span><span>해석 차이 제거</span></div></div></div>
+      </div>
+      <div class="galhead">실제 화면</div>
+      <div class="gal one">
+        <figure><img src="../assets/images/diagram/admin_featurization.png" alt="고객사 반복 요청의 어드민 기능화 도식" loading="lazy" /><figcaption>개별 요청 처리에서 설정값 기반 운영으로 바꾼 구조</figcaption></figure>
       </div>
       <p class="apply"><b>카카오엔터테인먼트에서라면</b> 정책 문서에 적용 범위와 예외 처리, 그리고 가입 취소와 결제 취소, 환불 절차를 같은 문서에 쓰겠습니다. 취소와 환불 절차를 따로 관리하면 정책을 바꿀 때 어느 문서까지 손대야 하는지가 매번 달라집니다.</p>
     </article>
@@ -268,7 +272,7 @@
       </div>
       <div class="galhead">실제 화면</div>
       <div class="gal one">
-        <figure><img src="../assets/images/dashboard/jira.png" alt="진척 관리 대시보드" loading="lazy" /><figcaption>Flow 로그를 상태 변경 이력 기준으로 집계한 진척 화면</figcaption></figure>
+        <figure><img src="../assets/images/diagram/vendor_integration.png" alt="외부 솔루션 5종 선정과 환경별 검증 도식" loading="lazy" /><figcaption>영역별 솔루션 선정 결과와 DEV, STG, PROD 검증 흐름</figcaption></figure>
       </div>
       <p class="apply"><b>카카오엔터테인먼트에서라면</b> 인증 시퀀스를 문서로만 합의하지 않고 API 응답 기준을 직접 호출해 확인한 값으로 정책에 적겠습니다.</p>
     </article>
@@ -292,6 +296,10 @@
             <li>운영 전 한 달간 실제 업무와 병행해 돌리며 현업 피드백으로 세 번 수정</li>
         </ul>
         <div class="res"><span>가입 심사 관련 CS 1년간 0건</span><span>사람 개입률 약 0.25%</span><span>반복 업무 연 3,000시간 제거</span></div></div></div>
+      </div>
+      <div class="galhead">실제 화면</div>
+      <div class="gal one">
+        <figure><img src="../assets/images/bmw/scp.png" alt="BMW 서비스케어플러스 어드민 가입현황 화면" loading="lazy" /><figcaption>가입 신청을 심사하던 운영 화면</figcaption></figure>
       </div>
       <p class="apply"><b>카카오엔터테인먼트에서라면</b> 고객센터 문의를 유형별로 집계해 상위 항목부터 원인을 특정하겠습니다. 안내 문구를 고쳐서 줄어드는 문의와 정책이 서비스마다 달라서 생기는 문의를 나눠야 어느 쪽을 손댈지 정해집니다.</p>
     </article>
