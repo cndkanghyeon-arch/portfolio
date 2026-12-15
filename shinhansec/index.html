@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>김강현 | AI 도입 전략을 세우고 위험 통제까지 묶어 운영에 올린 기록</title>
+<meta name="description" content="현업 업무 시간을 실측해 AI 도입 과제를 고르고, 투자 대비 효과를 산정해 경영진에 보고하고, 자동 판정이 틀렸을 때의 차단과 되돌리기까지 설계해 온 기록입니다. 신한투자증권 AX본부 지원용으로 정리했습니다." />
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#152475" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2315171B'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='700' fill='%23152475' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top">김강현 <small class="en">AX Strategy</small></a>
+    <nav class="menu">
+      <a href="#read">공고를 보는 관점</a>
+      <a href="#how">일하는 순서</a>
+      <a href="#projects">프로젝트</a>
+      <a href="#fit">요건 대응</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div id="top" class="hero">
+  <div class="wrap">
+    <span class="kicker">신한투자증권 AX본부 지원</span>
+    <h1>AI 도입 전략을 숫자로 세웠고<br /><em>자동 판정이 틀렸을 때의 통제까지 함께 설계했습니다</em></h1>
+    <p class="lead">규제 산업에서 AI를 도입할 때 막히는 지점은 성능보다 통제였습니다. BMW 애프터세일즈 가입 심사를 자동 판정으로 바꿀 때도 판정 정확도보다 틀린 판정을 누가 언제 어떻게 되돌리는지를 먼저 정의해야 했습니다. 그래서 자동 처리 구간과 사람 승인 구간을 나누고, 되돌리기 절차와 로그 보존 기준을 함께 적었습니다. 결과로 사람 개입률 약 0.25%를 유지하면서 가입 심사 자동 판정 관련 CS를 1년간 0건으로 지켰습니다. 과제를 고를 때는 현업 업무 시간을 직접 재서 효과를 인건비로 환산하고 투자 대비 효과를 산정해 경영진에 보고했습니다. 그렇게 착수한 14건이 전부 운영에 남아 반복 업무 연 3,000시간이 사라졌습니다.</p>
+    <div class="who"><span>김강현</span><span>총 경력 7년 6개월</span><span>서비스 기획과 운영, PM, AX</span><span>씨앤디팩토리 서비스기획운영팀 대리</span></div>
+    <div class="stats">
+      <div class="stat"><b>3,000시간</b><span>연 반복 업무 제거<br />인건비 환산 약 5,700만 원</span></div>
+      <div class="stat"><b>0.25%</b><span>사람 개입률<br />나머지 구간은 자동 처리</span></div>
+      <div class="stat"><b>0건</b><span>자동 판정 관련 CS<br />종료 후 1년간 추적</span></div>
+      <div class="stat"><b>30만 건</b><span>Before와 After 비교 검증<br />2달 치 결제 트랜잭션</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="read">
+  <div class="wrap">
+    <p class="eyebrow">지원 전에 확인한 것</p>
+    <h2>AI 도입 전략과 위험 통제를 같은 사람이 설계해야 하는 자리입니다</h2>
+    <p class="sub">맡기려는 일과 제가 해 온 일이 겹치는 지점을 나눠 봤습니다.</p>
+    <div class="read">
+      <h3>에이전트가 스스로 일하게 만드는 쪽보다 틀렸을 때를 설계하는 쪽에 무게가 실려 있습니다</h3>
+      <div class="grid">
+        <div class="col">
+          <h4>공고에서 맡기려는 일</h4>
+          <ul>
+            <li><b>전사 AX 중장기 전략</b>과 사내 AI Agent 플랫폼 연계 방향을 설정합니다</li>
+            <li>신기술 동향을 파악하고 <b>규제 변화에 따른 사업 타당성</b>을 검토합니다</li>
+            <li>AI 보안과 에이전트 자율 수행에 따른 <b>위험관리와 내부통제 체계</b>를 세웁니다</li>
+            <li>토큰증권과 실물자산 기반 <b>디지털자산 사업 전략</b>을 수립합니다</li>
+            <li>국내외 생태계를 바탕으로 <b>중장기 사업 로드맵</b>을 도출합니다</li>
+            <li>블록체인 개발사와 플랫폼, 핀테크, 운용사와 <b>제휴 전략</b>을 세웁니다</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>제가 해 온 일</h4>
+          <ul>
+            <li>현업 업무 시간을 실측해 <b>4단계 AI 도입 로드맵</b>을 세우고 단계마다 검증했습니다</li>
+            <li>도입 타당성을 <b>인건비 환산 투자 대비 효과로 산정</b>해 경영진에 보고했습니다</li>
+            <li>자동 판정 구간과 <b>사람 승인 구간을 나누고 되돌리기 절차</b>를 함께 정의했습니다</li>
+            <li>결제 중복 요청을 <b>멱등키로 차단</b>해 약 3천 건이던 중복결제를 0건으로 줄였습니다</li>
+            <li>공장 데이터를 외부로 내보낼 수 없는 현장에서 <b>온프레미스 보안 아키텍처</b>를 설계했습니다</li>
+            <li>외부 솔루션 5종을 비교해 선정하고 <b>연동 에러 0건으로 런칭</b>했습니다</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="note">규제와 감사 요건이 걸린 결제와 정산 영역에서 AI 자동 판정을 통제 구조와 함께 올려 왔습니다. 자동 처리 구간과 사람 승인 구간을 나누고 되돌리기 절차를 운영 기준서에 적는 방식이고, 그 결과 가입 심사 자동 판정 관련 CS가 1년간 0건이었습니다.</p>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <p class="eyebrow">일하는 순서</p>
+    <h2>재고, 나누고, 되돌릴 길을 먼저 만듭니다</h2>
+    <p class="sub">자동화를 올리기 전에 틀렸을 때의 절차가 먼저 있어야 승인이 납니다.</p>
+    <div class="steps3">
+      <div class="s3">
+        <p class="n en">01</p>
+        <h3>업무 소요 시간을 실측합니다</h3>
+        <p>무엇이 불편하냐고 물으면 체감이 돌아옵니다. 그래서 현업 담당자 옆에서 업무 한 건당 걸리는 시간과 월 빈도를 직접 재서 표로 정리했습니다. 가입 심사 일 2시간, 정비 증적 대응 주 4시간, 정산 대사 월 8시간이 그렇게 나온 숫자이고, 도입 타당성 검토는 그 표에서 시작했습니다.</p>
+      </div>
+      <div class="s3">
+        <p class="n en">02</p>
+        <h3>자동 구간과 승인 구간을 나눕니다</h3>
+        <p>판정 기준이 글로 정해지지 않은 업무 3건은 자동화 대상에서 빼고 정책 정비를 먼저 요청했습니다. 기준이 분명한 구간만 자동 처리로 돌리고 나머지는 사람 승인으로 남겼습니다. 그 결과 사람 개입률 약 0.25%를 유지하면서 판정 오류가 그대로 나가는 일을 막았습니다.</p>
+      </div>
+      <div class="s3">
+        <p class="n en">03</p>
+        <h3>되돌리기 절차와 증적을 함께 적습니다</h3>
+        <p>자동 처리가 틀렸을 때 누가 어떤 화면에서 되돌리는지를 운영 기준서에 적고, 처리 로그를 남겨 사후에 확인할 수 있게 했습니다. 종료 후 1년간 가입 심사 자동 판정 관련 CS를 추적해 0건을 확인했습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <p class="eyebrow">프로젝트</p>
+    <h2>공고의 주요업무 순서로 정리했습니다</h2>
+    <p class="sub">모든 수치는 실제 운영 결과입니다. 각 건 끝에 신한투자증권에서라면 어디부터 보겠는지 적었습니다.</p>
+    <div class="cards">
+
+    <article class="card">
+      <span class="tag">AX 중장기 전략</span>
+      <h3>도입 타당성을 업무 시간으로 계산했습니다</h3>
+      <p class="meta">BMW 애프터세일즈 AX 과제 발굴과 PoC 확산 / ㈜씨앤디팩토리 / 서비스 기획</p>
+      <div class="flow">
+        <div class="step"><span class="lb">문제</span><div><ul>
+            <li>어느 업무에 시간이 많이 드는지 감으로만 알던 상황</li>
+            <li>현업이 말하는 불편과 실제로 시간이 걸리는 업무가 자주 달랐던 점</li>
+            <li>효과가 없을 과제까지 요구받는 대로 쌓이던 구조</li>
+        </ul></div></div>
+        <div class="step"><span class="lb">접근</span><div><ul>
+            <li>현업 담당자 옆에서 업무별 소요 시간 실측(가입 심사 일 2시간, 정비 증적 대응 주 4시간, 정산 대사 월 8시간)</li>
+            <li>반복성과 정책 명확성, 효과 크기, 지속 사용성 네 가지를 선별 기준으로 정의</li>
+            <li>판정 기준이 글로 없는 업무 3건은 제가 대상에서 빼고 정책 정비를 먼저 요청</li>
+        </ul></div></div>
+        <div class="step r"><span class="lb">실행</span><div><ul>
+            <li>기대 효과를 인건비로 환산해 투자 대비 효과 산정, 경영진에 산정 근거와 함께 보고</li>
+            <li>1단계 PoC에서 가입 심사 자동 판단으로 일 2시간 제거 여부 검증 후 4단계까지 확산</li>
+            <li>BHC와 아웃백, 제주삼다수 정기 업무로 확대</li>
+        </ul>
+        <div class="res"><span>착수 과제 14건 전건 안착</span><span>연 3,000시간 제거</span><span>인건비 환산 약 5,700만 원</span></div></div></div>
+      </div>
+      <div class="galhead">실제 화면</div>
+      <div class="gal ">
+        <figure><img src="../assets/images/diagram/ax_task_selection.png" alt="AX 과제 선별 기준과 단계별 확산 도식" loading="lazy" /><figcaption>업무 시간 실측에서 4단계 확산까지의 과제 선별 절차</figcaption></figure>
+        <figure><img src="../assets/images/auto/auto_overview_bmw.png" alt="BMW 운영 자동화 8종 구성표" loading="lazy" /><figcaption>선별한 과제를 실제로 무엇으로 만들었는지 정리한 표</figcaption></figure>
+        <figure><img src="../assets/images/auto/auto_scp_weekly_gui.png" alt="SCP 주간리포트 통합 실행 도구 구성도" loading="lazy" /><figcaption>8종 중 가장 복잡한 건의 입력과 처리, 출력</figcaption></figure>
+      </div>
+      <p class="apply"><b>신한투자증권에서라면</b> 영업점과 본사 백오피스에서 건수가 많은 업무 열 건을 골라 한 건당 처리 시간을 먼저 재겠습니다. 가입 심사에서 일 2시간을 줄인 근거도 체감이 아니라 그 표에서 나왔습니다.</p>
+    </article>
+
+    <article class="card">
+      <span class="tag">위험관리와 내부통제</span>
+      <h3>자동 처리가 틀렸을 때 되돌릴 길을 먼저 만들었습니다</h3>
+      <p class="meta">BMW 서비스케어플러스(SCP) 정산 무결성 확보 / ㈜씨앤디팩토리 / 서비스 기획</p>
+      <div class="flow">
+        <div class="step"><span class="lb">문제</span><div><ul>
+            <li>같은 유형의 문의가 반복되는데 원인을 모른 채 안내만 고치던 상태</li>
+            <li>중복 결제가 약 3천 건 쌓여 있는데 어디서 생기는지 특정되지 않던 구조</li>
+        </ul></div></div>
+        <div class="step"><span class="lb">접근</span><div><ul>
+            <li>6개월 치 결제와 정산 에러 로그 전수 분석로 상위 3개 유형 특정</li>
+            <li>재현되는 건과 아닌 건을 나누고 재현되지 않는 유형은 모니터링 대상으로 유지</li>
+            <li>멱등키(UUID)를 Redis에 저장해 같은 요청을 한 번만 처리하는 차단 로직 구현</li>
+        </ul></div></div>
+        <div class="step r"><span class="lb">실행</span><div><ul>
+            <li>2달 치 약 30만 건 결제 트랜잭션을 Before와 After로 비교 검증</li>
+            <li>종료 후 1년간 가입 심사 자동 판정 관련 CS 0건 추적으로 효과 지속 여부 확인</li>
+        </ul>
+        <div class="res"><span>중복결제 약 3천 건에서 0건</span><span>정산 오류 50% 감소</span><span>관련 CS 1년간 0건</span></div></div></div>
+      </div>
+      <div class="galhead">실제 화면</div>
+      <div class="gal one">
+        <figure><img src="../assets/images/diagram/pg_idempotency.png" alt="PG 콜백 중복 재현과 멱등키 차단 설계도" loading="lazy" /><figcaption>중복 클릭으로 콜백이 두 번 들어오는 경로를 재현해 멱등키로 막은 구조</figcaption></figure>
+      </div>
+      <p class="apply"><b>신한투자증권에서라면</b> 에이전트가 스스로 처리하는 구간마다 같은 요청이 두 번 들어왔을 때의 차단 키와 되돌리기 담당을 먼저 정하겠습니다. 중복결제 3천 건을 0건으로 만든 것도 그 키를 넣은 결과였습니다.</p>
+    </article>
+
+    <article class="card">
+      <span class="tag">AI 보안 경계 설정</span>
+      <h3>데이터를 내보낼 수 없는 현장에서 AI를 돌렸습니다</h3>
+      <p class="meta">환인제약 제조 현장 AI CCTV 영상관제 구축 / ㈜오앤 / PM, PL, QA 겸임</p>
+      <div class="flow">
+        <div class="step"><span class="lb">문제</span><div><ul>
+            <li>포장 오류를 확인하려고 원본 영상을 사람이 되돌려 보던 업무</li>
+            <li>공장 내부 데이터를 외부로 내보낼 수 없던 제약</li>
+        </ul></div></div>
+        <div class="step"><span class="lb">접근</span><div><ul>
+            <li>품질과 근무 감독 업무 분석 후 AI 적용 범위와 기대 효과 정의</li>
+            <li>근무자별 자동 라벨링과 검색 기능 설계</li>
+            <li>원본 영상을 의미 단위 클립으로 축약하는 처리 흐름 설계</li>
+        </ul></div></div>
+        <div class="step r"><span class="lb">실행</span><div><ul>
+            <li>CCTV와 물류 관리 시스템 연동 프로토콜 정의</li>
+            <li>공장 내부 데이터를 외부로 내보내지 않는 On-Premise 내외부망 보안 아키텍처 설계</li>
+        </ul>
+        <div class="res"><span>사고 처리 시간 95% 단축</span><span>저장 효율 개선</span><span>제조 현장 Vision AI 적용 사례 확보</span></div></div></div>
+      </div>
+      <div class="galhead">실제 화면</div>
+      <div class="gal ">
+        <figure><img src="../assets/images/hwanin/architecture.png" alt="환인제약 AI CCTV 영상관제 구조도" loading="lazy" /><figcaption>물류 시스템의 송장 번호와 카메라별 영상을 근무자 단위로 묶은 구조</figcaption></figure>
+        <figure><img src="../assets/images/hwanin/incident.png" alt="환인제약 영상 사후 검색 화면기획서" loading="lazy" /><figcaption>송장번호와 작업위치로 해당 구간 영상만 찾아 재생하는 화면</figcaption></figure>
+        <figure><img src="../assets/images/hwanin/main.png" alt="환인제약 CCTV 모니터링 화면" loading="lazy" /><figcaption>카메라 4대를 한 화면에서 보던 관제 화면</figcaption></figure>
+      </div>
+      <p class="apply"><b>신한투자증권에서라면</b> 고객 정보와 주문 내역 중 외부 모델에 보낼 수 있는 항목을 보안과 컴플라이언스 담당과 먼저 표로 확정하겠습니다. 환인제약에서도 경계를 긋고 나서야 사고 처리 시간 95% 단축이라는 결과를 낼 수 있었습니다.</p>
+    </article>
+
+    <article class="card">
+      <span class="tag">AI Agent 플랫폼 연계</span>
+      <h3>사내 문서를 모아 검색되게 만들고 쓰는 법을 남겼습니다</h3>
+      <p class="meta">사내 AI 업무 도구 도입과 전사 확산 / ㈜씨앤디팩토리 / 서비스 기획</p>
+      <div class="flow">
+        <div class="step"><span class="lb">문제</span><div><ul>
+            <li>도구를 만들어 놓아도 담당자가 바뀌면 쓰임이 멈추던 구조</li>
+            <li>인수인계 문서가 담당자별로 흩어져 있던 상태</li>
+            <li>누가 무엇을 얼마나 처리하는지 숫자로 보이지 않던 점</li>
+        </ul></div></div>
+        <div class="step"><span class="lb">접근</span><div><ul>
+            <li>기획과 개발 문서, 이메일, Teams 채팅 기록 저장소 구축과 RAG 기반 업무, 히스토리 검색</li>
+            <li>8개 시스템 11개 카테고리로 200가지 업무 처리 방법을 담은 가이드 위키 구축</li>
+            <li>Jira 로그 취합과 정규화 기반 실시간 Task 대시보드 개발</li>
+        </ul></div></div>
+        <div class="step r"><span class="lb">실행</span><div><ul>
+            <li>Task를 처리 수와 리드타임, 난이도, 중요도로 등급화해 성과 지표와 포상액 자동 계산 설계</li>
+            <li>경영진에 산정 근거와 기대 효과를 수치로 보고해 전사 도입 협의</li>
+            <li>메일 초안 작성 지원 기능 개발 및 사내 도입</li>
+        </ul>
+        <div class="res"><span>RAG 업무 지원 시스템 사내 도입</span><span>대시보드 전사 도입</span><span>야근 일수 80% 감소</span></div></div></div>
+      </div>
+      <div class="galhead">실제 화면</div>
+      <div class="gal ">
+        <figure><img src="../assets/images/diagram/internal_ai_tools.png" alt="사내 AI 업무 도구 구성도" loading="lazy" /><figcaption>흩어진 업무 기록을 RAG 검색과 위키, Task 대시보드로 묶은 구성</figcaption></figure>
+        <figure><img src="../assets/images/auto/auto_guide_wiki.png" alt="운영 업무 가이드 위키 구성" loading="lazy" /><figcaption>시스템 8개와 절차 24개를 담고 여러 사람이 동시에 고치게 만든 구성</figcaption></figure>
+        <figure><img src="../assets/images/auto/auto_dev_dashboard.png" alt="개발 모니터링 대시보드 구성도" loading="lazy" /><figcaption>이슈 데이터와 중계 서버, 화면 구성</figcaption></figure>
+        <figure><img src="../assets/images/auto/auto_eval_tool.png" alt="개발 작업 난이도와 효율 평가 설계" loading="lazy" /><figcaption>등급 분류와 효율 계산, 점수 산정 기준</figcaption></figure>
+      </div>
+      <p class="apply"><b>신한투자증권에서라면</b> 사내 AI Agent에 연결할 문서를 부서별로 모으기 전에 열람 권한부터 묶겠습니다. 200가지 업무 처리 방법을 위키로 모을 때도 권한을 나중에 붙이려다 한 번 되돌렸습니다.</p>
+    </article>
+
+    <article class="card">
+      <span class="tag">제휴와 파트너 선정</span>
+      <h3>프로젝트에 쓸 솔루션 5종을 분석해 제안하고 3개월 내에 이슈 없이 런칭했습니다</h3>
+      <p class="meta">다우데이타 셀러포탈 신규 구축 PM / ㈜씨앤디팩토리 / PM</p>
+      <div class="flow">
+        <div class="step"><span class="lb">문제</span><div><ul>
+            <li>연동 범위가 계약 뒤에 바뀌어 일정이 밀리던 구조</li>
+            <li>명세에 적힌 값과 실제 응답이 달라 오픈 직전에 터지던 상태</li>
+        </ul></div></div>
+        <div class="step"><span class="lb">접근</span><div><ul>
+            <li>배송추적/PG/알림톡/전자계약 영역별 후보 솔루션을 기능, 연동 방식, 비용 기준으로 비교 검토</li>
+            <li>스윗트래커, 키움페이, 슈어엠, 싸인오케이, SendGrid로 확정</li>
+            <li>고객사 요구사항과 계약 사항, 기획서 대조 분석으로 개발 범위 변동 최소화</li>
+        </ul></div></div>
+        <div class="step r"><span class="lb">실행</span><div><ul>
+            <li>고객사 데일리 미팅, 내부 개발팀 주간 애자일 미팅 운영</li>
+            <li>요구사항별 Flow 로그 취합과 실시간 진척 대시보드 개발로 지연 Task 추적</li>
+        </ul>
+        <div class="res"><span>연동 에러 0건</span><span>3개월 내 런칭(2026.09.08)</span><span>지연과 누락 80% 감소</span></div></div></div>
+      </div>
+      <div class="galhead">실제 화면</div>
+      <div class="gal one">
+        <figure><img src="../assets/images/diagram/vendor_integration.png" alt="외부 솔루션 5종 선정과 환경별 검증 도식" loading="lazy" /><figcaption>영역별 솔루션 선정 결과와 DEV, STG, PROD 검증 흐름</figcaption></figure>
+      </div>
+      <p class="apply"><b>신한투자증권에서라면</b> 외부 파트너와 붙기 전에 명세와 실제 응답이 같은지 직접 호출해 확인하겠습니다. 키움페이 연동에서 명세만 믿고 설계했다가 오픈 직전에 값이 달라 한 번 겪었습니다.</p>
+    </article>
+
+    <article class="card">
+      <span class="tag">가입과 결제 채널</span>
+      <h3>앱을 빠져나가지 않고 가입과 결제가 끝나게 만들었습니다</h3>
+      <p class="meta">BMW 애프터세일즈 모바일 가입과 결제 채널 신설 / ㈜씨앤디팩토리 / 서비스 기획</p>
+      <div class="flow">
+        <div class="step"><span class="lb">문제</span><div><ul>
+            <li>가입하려면 앱을 나와 외부 웹으로 이동해야 하던 구조</li>
+            <li>중간 단계에서 이탈이 생기는데 어느 단계인지 특정되지 않던 점</li>
+        </ul></div></div>
+        <div class="step"><span class="lb">접근</span><div><ul>
+            <li>MyBMW 앱과 Vantage 앱 안에서 가입과 결제가 끝나는 흐름으로 재설계</li>
+            <li>단계별 이탈 지점을 로그로 찍어 어디서 끊기는지 특정</li>
+            <li>제휴 채널별 가입 조건과 혜택 정책을 설정값으로 분리</li>
+        </ul></div></div>
+        <div class="step r"><span class="lb">실행</span><div><ul>
+            <li>앱 내 결제 연동과 가입 심사 자동 판정 연계</li>
+            <li>제휴 확장 시 개발 없이 조건만 바꿔 열 수 있는 구조로 정의</li>
+        </ul>
+        <div class="res"><span>앱 내 가입과 결제 완결</span><span>제휴 채널 확장</span><span>가입 전환 개선</span></div></div></div>
+      </div>
+      <div class="galhead">실제 화면</div>
+      <div class="gal one">
+        <figure><img src="../assets/images/diagram/bmw_app_channel.png" alt="BMW 앱 내 가입과 결제 채널 구조도" loading="lazy" /><figcaption>MyBMW와 Vantage 앱 안에서 가입과 결제가 끝나도록 바꾼 채널 구조</figcaption></figure>
+      </div>
+      <p class="apply"><b>신한투자증권에서라면</b> 신규 디지털 상품을 열 때 가입 조건과 혜택을 설정값으로 빼 두겠습니다. BMW 제휴 채널도 그 구조로 만들어 두어 채널을 늘릴 때마다 개발 일정을 다시 잡지 않았습니다.</p>
+    </article>
+
+    <article class="card">
+      <span class="tag">조직과 일정</span>
+      <h3>없는 조직을 만들면서 일정을 지켰습니다</h3>
+      <p class="meta">2024 파리올림픽 태권도 운영 SaaS(OVR) 구축 / ㈜오앤 / 총괄 PM</p>
+      <div class="flow">
+        <div class="step"><span class="lb">문제</span><div><ul>
+            <li>없는 조직을 만들면서 동시에 일정을 지켜야 하던 상황</li>
+            <li>개발팀장 공백이 두 번 생겨 설계가 멈추던 구조</li>
+            <li>나라마다 규정이 달라 개발로 모두 대응하면 끝이 없던 점</li>
+        </ul></div></div>
+        <div class="step"><span class="lb">접근</span><div><ul>
+            <li>WBS 기반 일정 관리, 4개 팀 14명 직접 채용 및 리소스 배분</li>
+            <li>20종 이상 대회 운영 규정을 설정값 기반 확장 분류체계로 설계</li>
+            <li>화면기획서, 정책정의서, IA문서 등 기획문서 직접 작성</li>
+        </ul></div></div>
+        <div class="step r"><span class="lb">실행</span><div><ul>
+            <li>개발팀장 공백 2회 시 ERD와 API, 프로토콜 직접 재설계 및 점검</li>
+            <li>AI 기반 QA 자동화 툴 개발로 테스트 커버리지 70% 이상 확보</li>
+            <li>기획에서 개발, QA까지 1년 이상 걸리던 사이클을 6개월 1회전으로 단축</li>
+        </ul>
+        <div class="res"><span>파리올림픽 공식 채택</span><span>연 100만 명 사용자</span><span>일정 지연 0건</span></div></div></div>
+      </div>
+      <div class="galhead">실제 화면</div>
+      <div class="gal two">
+        <figure><img src="../assets/images/ovr/main.png" alt="파리올림픽 태권도 운영 SaaS 메인 화면" loading="lazy" /><figcaption>170개국 규정을 설정값으로 묶은 대회 운영 화면</figcaption></figure>
+        <figure><img src="../assets/images/ovr/schedule.png" alt="대회 일정 관리 화면" loading="lazy" /><figcaption>규정 유형별 기본 설정을 적용한 일정 관리</figcaption></figure>
+      </div>
+      <p class="apply"><b>신한투자증권에서라면</b> 새로 만들어지는 AX본부 과제도 WBS로 쪼개 이관일까지 못 박겠습니다. OVR에서 14명을 배치할 때도 이관일을 먼저 적어 두어 일정 지연 0건으로 끝냈습니다.</p>
+    </article>
+    </div>
+  </div>
+</section>
+
+<section id="fit">
+  <div class="wrap">
+    <p class="eyebrow">요건 대응</p>
+    <h2>공고에 적힌 항목마다 실제로 해 온 일을 붙였습니다</h2>
+    <p class="sub"></p>
+    <table class="fit">
+      <tr><th>기업의 기획 부서 등 관련 업무 경력 3년 이상, 국내외 4년제 대학교 이상 졸업</th><td>총 경력 7년 6개월이고 4년제 대학을 졸업했습니다. 씨앤디팩토리 서비스기획운영팀 대리로 BMW 애프터세일즈 기획과 AX 과제 도입을 맡고 있고, 그 전 ㈜오앤에서 파리올림픽 운영 SaaS를 총괄 PM으로 구축했습니다.</td></tr>
+      <tr><th>전사 AX 중장기전략 설정과 사내 AI Agent 플랫폼 연계</th><td>현업 업무 소요 시간을 실측해 4단계 확산 로드맵을 세우고 단계마다 검증 기준을 먼저 정했습니다. 사내에는 기획과 개발 문서, 이메일, Teams 기록을 모은 RAG 업무 검색 도구를 도입했고 야근 일수가 80% 줄었습니다.</td></tr>
+      <tr><th>신기술 동향 파악과 규제 변화에 따른 사업 타당성 검토</th><td>다우데이타 셀러포탈에서 배송추적과 PG, 알림톡, 전자계약 솔루션 5종을 기능과 연동 방식, 비용으로 비교해 선정했습니다. 도입 타당성은 기대 효과를 인건비로 환산해 투자 대비 효과로 산정하고 산정 근거와 함께 경영진에 보고하는 방식으로 다뤘습니다.</td></tr>
+      <tr><th>AI 보안과 에이전트 자율 수행에 따른 위험관리, 내부통제 체계 수립</th><td>가입 심사 자동 판정에서 자동 처리 구간과 사람 승인 구간을 나누고 되돌리기 절차와 로그 보존 기준을 운영 기준서에 적었습니다. 결제에서는 멱등키를 넣어 중복결제를 약 3천 건에서 0건으로 줄였고, 환인제약에서는 데이터를 외부로 보내지 않는 온프레미스 보안 아키텍처를 설계했습니다.</td></tr>
+      <tr><th>국내외 생태계 기반 중장기 사업 로드맵 도출</th><td>BMW 애프터세일즈에서 시작한 자동화를 BHC와 아웃백, 제주삼다수 정기 업무로 넓혔습니다. 1단계에서 효과를 확인한 과제만 다음 단계로 올리는 방식이었고 착수한 14건이 전부 운영에 남았습니다.</td></tr>
+      <tr><th>제휴 및 협업 체계 구축</th><td>셀러포탈에서 솔루션 공급사 5곳과 연동 범위를 합의해 연동 에러 0건으로 3개월 내에 런칭했습니다. 명세와 실제 응답이 다른 경우가 있어 키움페이와 스윗트래커는 연동 전에 직접 호출해 응답을 받아 확인했습니다.</td></tr>
+      <tr><th>논리적 문제 해결과 전략적 사고, 대내외 협의 커뮤니케이션 역량</th><td>고객사 세 곳을 동시에 맡아 반복 요청을 어드민 기능으로 재정의해 개발 요청을 약 80% 줄였습니다. 파리올림픽 SaaS에서는 4개 팀 14명을 직접 채용해 배치하고 일정 지연 0건으로 끝냈습니다.</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <strong>김강현</strong>
+    <a href="mailto:saian64@naver.com">saian64@naver.com</a>
+    <a href="tel:01099548720">010-9954-8720</a>
+    <a href="../">전체 포트폴리오</a>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>개인이 만든 페이지입니다. 회사 자료가 아니며 지원 목적으로만 공개합니다.</span>
+    <a href="../">전체 포트폴리오</a>
+  </div>
+</footer>
+
+<dialog id="lb" aria-label="이미지 크게 보기">
+  <div class="lb-bar">
+    <span id="lb-cap"></span>
+    <span class="lb-btns">
+      <button type="button" id="lb-out" aria-label="축소">&minus;</button>
+      <button type="button" id="lb-pct" aria-label="화면에 맞추기">100%</button>
+      <button type="button" id="lb-in" aria-label="확대">+</button>
+      <button type="button" id="lb-close" class="on" aria-label="닫기">닫기</button>
+    </span>
+  </div>
+  <div class="lb-body" id="lb-body"><img id="lb-img" alt="" /></div>
+</dialog>
+<script>
+(function () {
+  var dlg = document.getElementById('lb');
+  if (!dlg || !dlg.showModal) return;
+  var img = document.getElementById('lb-img');
+  var cap = document.getElementById('lb-cap');
+  var body = document.getElementById('lb-body');
+  var pct = document.getElementById('lb-pct');
+  var scale = 1, fit = 1;
+
+  function apply() {
+    img.style.width = Math.round(img.naturalWidth * scale) + 'px';
+    pct.textContent = Math.round(scale * 100) + '%';
+    img.style.cursor = scale > fit ? 'zoom-out' : 'zoom-in';
+  }
+  function fitScale() {
+    var w = body.clientWidth - 24, h = body.clientHeight - 24;
+    if (!img.naturalWidth || !img.naturalHeight) return 1;
+    return Math.min(w / img.naturalWidth, h / img.naturalHeight, 1);
+  }
+  function reset() {
+    fit = fitScale();
+    scale = fit;
+    apply();
+    body.scrollTop = 0;
+    body.scrollLeft = 0;
+  }
+  function zoom(f) {
+    var sx = (body.scrollLeft + body.clientWidth / 2) / (img.naturalWidth * scale);
+    var sy = (body.scrollTop + body.clientHeight / 2) / (img.naturalHeight * scale);
+    scale = Math.min(Math.max(scale * f, 0.1), 5);
+    apply();
+    body.scrollLeft = sx * img.naturalWidth * scale - body.clientWidth / 2;
+    body.scrollTop = sy * img.naturalHeight * scale - body.clientHeight / 2;
+  }
+
+  document.querySelectorAll('.gal figure').forEach(function (fig) {
+    var t = fig.querySelector('img');
+    var c = fig.querySelector('figcaption');
+    t.tabIndex = 0;
+    function open() {
+      cap.textContent = c ? c.textContent : t.alt;
+      img.alt = t.alt;
+      img.style.width = 'auto';
+      img.src = t.currentSrc || t.src;
+      dlg.showModal();
+      if (img.complete) reset();
+      else img.onload = reset;
+    }
+    t.addEventListener('click', open);
+    t.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+    });
+  });
+
+  document.getElementById('lb-in').addEventListener('click', function () { zoom(1.25); });
+  document.getElementById('lb-out').addEventListener('click', function () { zoom(0.8); });
+  pct.addEventListener('click', reset);
+  document.getElementById('lb-close').addEventListener('click', function () { dlg.close(); });
+  img.addEventListener('click', function () {
+    if (scale > fit + 0.001) reset();
+    else { scale = 1; apply(); }
+  });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  window.addEventListener('resize', function () { if (dlg.open) reset(); });
+})();
+</script>
+</body>
+</html>
