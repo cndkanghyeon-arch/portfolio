@@ -1,8 +1,8 @@
 :root{
-  --ink:#111111; --ink2:#3A3A3E; --ink3:#5E6066; --mute:#989BA2;
-  --line:#E3E6EB; --line2:#F0F2F5;
-  --bg:#FFFFFF; --cream:#F3F6FC; --soft:#FAFBFD;
-  --red:#2868FF; --red-d:#1A4FD6; --accent:#002570;
+  --ink:#15171B; --ink2:#3A3A3A; --ink3:#5A5A5A; --mute:#8F9BA4;
+  --line:#EAEAEA; --line2:#F3F3F3;
+  --bg:#FFFFFF; --cream:#F2EFEA; --soft:#FAF8F5;
+  --red:#1B1B1B; --red-d:#000000; --accent:#1B1B1B;
   --max:1080px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -75,7 +75,7 @@ h2{font-size:27px;font-weight:700;letter-spacing:-.8px;margin-top:9px}
 .step li{margin-top:5px;font-size:14.5px;color:var(--ink2)}
 .step p{margin:0;font-size:14.5px;color:var(--ink2)}
 .res{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
-.res span{border:1px solid var(--red);color:var(--red-d);background:#E6EEFF;padding:4px 11px;font-size:12.5px;font-weight:600}
+.res span{border:1px solid var(--red);color:var(--red-d);background:#E7EAF2;padding:4px 11px;font-size:12.5px;font-weight:600}
 .apply{margin-top:16px;border-top:1px dashed var(--line);padding-top:13px;font-size:14px;color:var(--ink2)}
 .apply b{color:var(--red-d);font-weight:700}
 
@@ -106,7 +106,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
 /* 전역 리셋의 *{margin:0}이 dialog 기본 margin:auto를 덮어 좌상단에 붙으므로 다시 지정한다 */
 dialog#lb{margin:auto;inset:0;border:0;padding:0;width:min(94vw,1240px);max-width:94vw;height:min(92vh,980px);max-height:92vh;background:#fff;box-shadow:0 24px 64px rgba(0,0,0,.4);overflow:hidden}
 dialog#lb[open]{display:flex;flex-direction:column}
-dialog#lb::backdrop{background:rgba(0,16,48,.88)}
+dialog#lb::backdrop{background:rgba(6,10,28,.92)}
 .lb-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink2);flex:0 0 auto}
 .lb-bar #lb-cap{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lb-btns{display:flex;gap:6px;flex:0 0 auto}
@@ -116,3 +116,11 @@ dialog#lb::backdrop{background:rgba(0,16,48,.88)}
 .lb-body{flex:1 1 auto;min-height:0;overflow:auto;background:#F2F2F2;padding:12px;overscroll-behavior:contain}
 .lb-body img{display:block;margin:0 auto;max-width:none;cursor:zoom-in}
 @media (max-width: 700px){dialog#lb{width:96vw;height:88vh}.lb-bar #lb-cap{display:none}}
+
+/* G마켓 브랜드 서체를 제목에만 쓴다 */
+.hero h1,h2,.stat b,.card h3,.brand{font-family:'Pretendard','Pretendard Variable',sans-serif;font-weight:800}
+.hero h1{letter-spacing:-1.7px;font-weight:800}
+h2{letter-spacing:-.8px}
+.kicker{background:var(--red);color:#FFFFFF;font-weight:700;border-radius:2px;padding:6px 14px;letter-spacing:-.2px}
+.stat b{letter-spacing:-.6px}
+.card h3{font-weight:700}
