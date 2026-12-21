@@ -1,8 +1,8 @@
 :root{
-  --ink:#1A1A1A; --ink2:#3A3A3A; --ink3:#5A5A5A; --mute:#8F9BA4;
+  --ink:#15171B; --ink2:#3A3A3A; --ink3:#5A5A5A; --mute:#8F9BA4;
   --line:#EAEAEA; --line2:#F3F3F3;
-  --bg:#FFFFFF; --cream:#EAF4FF; --soft:#F7FAFF;
-  --red:#3396FE; --red-d:#2E89E5; --accent:#3396FE;
+  --bg:#FFFFFF; --cream:#F2F0F7; --soft:#FAF9FC;
+  --red:#634A91; --red-d:#2B1B47; --accent:#634A91;
   --max:1080px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
